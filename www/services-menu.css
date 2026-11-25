@@ -1,0 +1,25 @@
+.services-menu { position:relative; padding:0; border:0; color:white; }
+.services-menu summary { display:flex; align-items:center; gap:.5rem; list-style:none; cursor:pointer; text-transform:uppercase; font:500 14px/1.4 Inter,Arial,sans-serif; letter-spacing:.05em; }
+.services-menu summary::-webkit-details-marker { display:none; }
+.services-menu summary::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+.services-menu[open] summary::after { transform:translateY(2px) rotate(225deg); }
+.services-menu summary:hover,.services-menu[open] summary { color:#d9ae81; }
+.services-menu summary:focus-visible,.services-list a:focus-visible { outline:2px solid #d9ae81; outline-offset:2px; }
+.services-list { position:absolute; top:calc(100% + 12px); left:0; width:290px; max-height:65vh; overflow:auto; z-index:5; padding:8px; background:#121212; border:1px solid #414141; border-radius:12px; box-shadow:0 12px 30px #0007; }
+.services-list>a,.services-list>span { display:block; padding:9px 12px; font:400 14px/1.45 Inter,Arial,sans-serif; letter-spacing:normal; text-transform:none; border-radius:6px; }
+.services-list>a { color:white; }
+.services-list>a:hover,.services-list>a:focus-visible { background:#25211d; color:#e1b688; }
+.services-list>span { color:#a6a6a6; }
+.services-menu.stacked .services-list { position:static; width:100%; max-height:none; margin-top:10px; box-shadow:none; }
+.services-menu.stacked summary { padding:12px 0; font-size:16px; }
+@media(max-width:1000px) {
+  #menu.open { max-height:calc(100dvh - 74px); overflow:auto; }
+  #menu .services-menu { width:100%; }
+  #menu .services-list { position:static; width:100%; max-height:none; margin-top:12px; box-shadow:none; }
+}
+
+/* Use the mobile navigation while the full set of links needs more room. */
+@media (min-width:768px) and (max-width:1099px) {
+  nav.absolute .hidden.md\:flex, nav.fixed .hidden.md\:flex, header .header-links { display:none }
+  nav.absolute button[aria-label="Open menu"], nav.fixed button[aria-label="Open menu"], header .menu-trigger { display:inline-flex }
+}
