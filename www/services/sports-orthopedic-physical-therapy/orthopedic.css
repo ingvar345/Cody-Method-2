@@ -1,0 +1,80 @@
+.pt-section { padding-block:clamp(48px,6vw,88px); scroll-margin-top:110px }
+.pt-section h2 { font-size:clamp(42px,5.2vw,72px) }
+.pt-split { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(40px,7vw,100px); align-items:start }
+.pt-sticky { position:sticky; top:110px }
+.pt-photo { margin-top:25px; overflow:hidden; border-radius:16px }
+.pt-photo img { display:block; width:100%; height:clamp(150px,17vw,245px); object-fit:cover }
+.pt-conditions details { border-top:1px solid #373737; border-bottom:0; padding:0 }
+.pt-conditions summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 4px; font-size:clamp(17px,2vw,23px); line-height:1.25; list-style:none }
+.pt-conditions summary::-webkit-details-marker { display:none }
+.pt-conditions summary span { flex:none; display:grid; place-items:center; width:30px; height:30px; color:var(--accent); border:1px solid #665341; border-radius:50% }
+.pt-conditions summary span::after { content:'+' }
+.pt-conditions details[open] summary span::after { content:'−' }
+.pt-conditions details[open] summary { color:var(--accent) }
+.pt-conditions details p { margin:0; padding:0 4px 22px }
+.pt-link { color:var(--accent); text-decoration:underline; text-underline-offset:4px }
+.pt-conditions>.pt-link { display:inline-block; margin-top:16px }
+.pt-athletes { margin:30px 0 18px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.pt-athletes article { border:1px solid #39332e; border-radius:16px; padding:clamp(20px,3vw,40px); background:linear-gradient(120deg,#181410,#090909 75%) }
+.pt-athletes h3,.pt-timeline h3 { font-size:clamp(27px,3vw,40px) }
+.pt-athletes h4 { margin:12px 0 0; color:var(--accent); font-size:16px }
+.pt-athletes p { margin-bottom:0 }
+.pt-timeline { border-left:1px solid #6a5847; padding-left:28px }
+.pt-timeline article { position:relative; padding-bottom:18px }
+.pt-timeline article::before { content:''; position:absolute; top:10px; left:-34px; width:11px; height:11px; border-radius:50%; background:var(--accent) }
+@media(hover:hover){ .pt-athletes article:hover { border-color:var(--accent) } .pt-conditions summary:hover { color:var(--accent) } }
+@media(hover:hover) and (prefers-reduced-motion:no-preference){ .pt-photo img,.pt-athletes article { transition:transform .35s ease,border-color .25s } .pt-photo:hover img { transform:scale(1.045) } .pt-athletes article:hover { transform:translateY(-4px) } }
+@media(max-width:767px),(max-height:650px){ .pt-sticky { position:static } }
+@media(max-width:767px){ .pt-split,.pt-athletes { grid-template-columns:1fr } .pt-section { scroll-margin-top:86px } }
+
+/* The page supplies the scrolling surface for the activity cards. */
+.pt-athletes { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; margin:0 }
+.pt-athletes .sport-card { padding:0; overflow:hidden; scroll-margin-top:124px }
+.sport-image { overflow:hidden; background:#161411 }
+.sport-image img { display:block; width:100%; height:auto; aspect-ratio:1.85; object-fit:cover; object-position:50% 40% }
+.sport-copy { padding:clamp(22px,3vw,38px) }
+.sport-intro { align-self:start }
+.sport-intro>p:last-child { margin-top:26px; max-width:39ch; font-size:14px }
+.sport-nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px }
+.sport-nav a { padding:6px 14px; border:1px solid #494039; border-radius:999px; font-size:14px }
+.sport-nav a:hover,.sport-nav a:focus-visible { border-color:var(--accent); color:var(--accent) }
+.pt-photo.recovery-photo img { height:clamp(230px,28vw,410px); object-position:center 42% }
+#pt-conditions .pt-photo img { height:auto; aspect-ratio:1.8; object-position:center 43% }
+@media(min-width:768px) and (min-height:651px) and (max-height:760px){ .sport-intro h2 { font-size:48px } .sport-intro { top:100px } }
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .sport-image img { transition:transform .5s ease }
+  .sport-card:hover .sport-image img { transform:scale(1.035) }
+}
+@media(max-width:767px){ .pt-athletes { gap:20px } .sport-card { scroll-margin-top:95px } }
+
+.process ol {
+  gap:clamp(16px,2vw,28px);
+}
+.process li {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(56px,5vw,76px) clamp(22px,2.4vw,36px) 28px;
+  border:1px solid #40372e;
+  border-radius:18px;
+  background:linear-gradient(145deg,#181511,#0b0b0b 75%);
+}
+.process li::before {
+  content:counter(step,decimal-leading-zero);
+  position:absolute;
+  z-index:-1;
+  inset:6px 16px auto auto;
+  margin:0;
+  font:400 clamp(92px,8vw,124px)/1 var(--heading);
+  color:rgb(216 173 128 / 18%);
+  pointer-events:none;
+}
+.process li h3 { line-height:1.08 }
+.process li p { margin:14px 0 0 }
+@media(hover:hover) {
+  .process li:hover { border-color:#886d51 }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .process li { transition:transform .25s ease,border-color .25s ease }
+  .process li:hover { transform:translateY(-3px) }
+}
