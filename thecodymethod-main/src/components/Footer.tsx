@@ -1,3 +1,4 @@
+import { GoogleIcon, googleProfileUrl } from "./GoogleProfile";
 import { ArrowRight } from "lucide-react";
 
 const Footer = () => {
@@ -17,9 +18,11 @@ const Footer = () => {
             <div className="flex items-center gap-3">
               {[
                 { name: "instagram", href: "https://instagram.com/TheCodyMethod.DPT" },
+                { name: "Google Business Profile", href: googleProfileUrl },
               ].map((social) => (
                 <a
                   key={social.name}
+                  aria-label={social.name}
                   href={social.href}
                   target={social.href !== "#" ? "_blank" : undefined}
                   rel={social.href !== "#" ? "noopener noreferrer" : undefined}
@@ -75,7 +78,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li><a href="mailto:cody@thecodymethod.com" className="text-muted-foreground text-sm hover:text-foreground transition-colors">cody@thecodymethod.com</a></li>
               <li><a href="tel:+19084158551" className="text-muted-foreground text-sm hover:text-foreground transition-colors">+1 908-415-8551</a></li>
-              <li><span className="text-muted-foreground text-sm">Manalapan, NJ</span></li>
+              <li><a href={googleProfileUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground text-sm hover:underline">Manalapan, NJ</a></li>
               <li>
                 <a href="https://thecodymethod.janeapp.com/" target="_blank" rel="noopener noreferrer" className="text-accent text-sm flex items-center gap-1 hover:brightness-110 transition-all">
                   Book a Session <ArrowRight className="w-3 h-3" />
@@ -100,6 +103,7 @@ const Footer = () => {
 
 const SocialIcon = ({ name }: { name: string }) => {
   switch (name) {
+    case "Google Business Profile": return <GoogleIcon />;
     case "instagram":
       return (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

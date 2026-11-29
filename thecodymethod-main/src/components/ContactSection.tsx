@@ -1,3 +1,4 @@
+import { GoogleIcon, googleProfileUrl } from "./GoogleProfile";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -69,7 +70,7 @@ const ContactSection = () => {
     }
   };
 
-  const update = (field: string, value: string) => {
+  const update = (field: string, value: React.ReactNode) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
   };
@@ -184,7 +185,7 @@ const ContactSection = () => {
           </h2>
 
           <div className="space-y-6 mb-10">
-            <ContactItem icon={<MapPin className="w-5 h-5" />} label="Location" value="Manalapan, NJ" />
+            <ContactItem icon={<MapPin className="w-5 h-5" />} label="Location" value={<a href={googleProfileUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">Manalapan, NJ</a>} />
             <ContactItem icon={<Phone className="w-5 h-5" />} label="Phone" value="+1 908-415-8551" />
             <ContactItem icon={<Mail className="w-5 h-5" />} label="Email" value="cody@thecodymethod.com" />
           </div>
@@ -193,11 +194,13 @@ const ContactSection = () => {
           <h3 className="text-foreground font-semibold text-sm uppercase tracking-wider mb-4">Follow Us</h3>
           <div className="flex items-center gap-3">
             {[
-              { icon: <Instagram className="w-4 h-4" />, href: "https://instagram.com/TheCodyMethod.DPT" },
+              { label: "Instagram", icon: <Instagram className="w-4 h-4" />, href: "https://instagram.com/TheCodyMethod.DPT" },
+              { label: "Google Business Profile", icon: <GoogleIcon />, href: googleProfileUrl },
             ].map((s, i) => (
               <a
                 key={i}
                 href={s.href}
+                aria-label={s.label}
                 target={s.href !== "#" ? "_blank" : undefined}
                 rel={s.href !== "#" ? "noopener noreferrer" : undefined}
                 className="w-10 h-10 rounded-full border border-border/40 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/60 transition-colors"

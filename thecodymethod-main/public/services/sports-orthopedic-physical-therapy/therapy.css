@@ -128,3 +128,7 @@ footer strong { color:white; margin-bottom:6px }
 .session-movement { --session-photo:url("../injury-risk-reduction-movement-optimization/session-background.jpg") }
 
 .session-running { --session-photo:url("../return-to-run-return-to-play/session-background.webp") }
+
+footer .profile-links { display:flex; flex-direction:row; gap:8px; margin-top:8px }
+footer .profile-links a { display:inline-grid; place-items:center; width:40px; height:40px; border:1px solid #555; border-radius:50% }
+footer .profile-links a:is(:hover,:focus-visible) { color:var(--accent); border-color:currentColor }
