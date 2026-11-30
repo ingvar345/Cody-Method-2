@@ -1,4 +1,5 @@
 import { Activity, Target, Users, TrendingUp } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const principles = [
   { icon: Activity, title: "Evidence-Based", desc: "Treatments grounded in the latest research and clinical evidence." },
@@ -8,6 +9,8 @@ const principles = [
 ];
 
 const ConditionsIntro = () => {
+  const { ref: leftRef, isVisible: leftVisible } = useScrollAnimation();
+  const { ref: rightRef, isVisible: rightVisible } = useScrollAnimation();
 
   return (
     <section className="bg-background px-5 sm:px-6 md:px-16 py-16 md:py-24">
@@ -20,7 +23,7 @@ const ConditionsIntro = () => {
 
         <div className="grid md:grid-cols-2 gap-10 md:gap-20">
           {/* Left */}
-          <div className="animate-on-scroll">
+          <div ref={leftRef} className={`animate-on-scroll ${leftVisible ? "visible" : ""}`}>
             <h2 className="font-heading text-foreground text-[32px] sm:text-[44px] md:text-[56px] leading-[1.05] uppercase mb-5 md:mb-6">
               EVERY CONDITION TREATED WITH<br />
               <span className="text-accent">A PERFORMANCE-FIRST APPROACH</span>
@@ -31,7 +34,7 @@ const ConditionsIntro = () => {
           </div>
 
           {/* Right — principles */}
-          <div className="grid grid-cols-2 gap-5 md:gap-6 animate-on-scroll" style={{ transitionDelay: "150ms" }}>
+          <div ref={rightRef} className={`grid grid-cols-2 gap-5 md:gap-6 animate-on-scroll ${rightVisible ? "visible" : ""}`} style={{ transitionDelay: "150ms" }}>
             {principles.map((p) => (
               <div key={p.title} className="flex flex-col gap-3">
                 <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">

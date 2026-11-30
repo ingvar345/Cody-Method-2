@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import coachImage from "@/assets/coach-portrait.webp?url";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import coachImage from "@/assets/coach-portrait.webp";
 
 const credentials = [
   "Doctor of Physical Therapy",
@@ -9,12 +10,14 @@ const credentials = [
 ];
 
 const AboutSection = () => {
+  const { ref: imageRef, isVisible: imageVisible } = useScrollAnimation();
+  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation();
 
   return (
     <section className="bg-background px-5 sm:px-6 md:px-16 py-16 md:py-24">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-8">
         {/* Left - Image */}
-        <div className="w-full md:w-[45%] relative rounded-2xl overflow-hidden animate-on-scroll" style={{ minHeight: 380 }}>
+        <div ref={imageRef} className={`w-full md:w-[45%] relative rounded-2xl overflow-hidden animate-on-scroll ${imageVisible ? "visible" : ""}`} style={{ minHeight: 380 }}>
           <img
             src={coachImage}
             alt="Cody Wiener PT, DPT"
@@ -31,7 +34,7 @@ const AboutSection = () => {
         </div>
 
         {/* Right - Content */}
-        <div className="w-full md:w-[55%] bg-secondary/30 rounded-2xl border border-border/30 p-6 sm:p-8 md:p-12 flex flex-col justify-center gap-5 md:gap-6 animate-on-scroll" style={{ transitionDelay: "150ms" }}>
+        <div ref={contentRef} className={`w-full md:w-[55%] bg-secondary/30 rounded-2xl border border-border/30 p-6 sm:p-8 md:p-12 flex flex-col justify-center gap-5 md:gap-6 animate-on-scroll ${contentVisible ? "visible" : ""}`} style={{ transitionDelay: "150ms" }}>
           {/* Badge */}
           <div className="inline-flex items-center gap-2 border border-foreground/20 rounded-full px-4 py-1.5 w-fit">
             <span className="w-2 h-2 rounded-full bg-accent" />
@@ -78,7 +81,7 @@ const AboutSection = () => {
               Work With Cody
               <ArrowRight className="w-4 h-4" />
             </a>
-            <a href="/about/" className="text-foreground flex items-center gap-2 text-sm font-medium hover:text-accent transition-colors w-fit">
+            <a href="/about" className="text-foreground flex items-center gap-2 text-sm font-medium hover:text-accent transition-colors w-fit">
               Learn More
               <ArrowRight className="w-4 h-4" />
             </a>

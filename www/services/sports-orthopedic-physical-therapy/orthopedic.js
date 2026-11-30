@@ -8,5 +8,5 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
       observer.unobserve(entry.target);
     }
   }, { threshold: .12 });
-  document.querySelectorAll('.pt-section h2, .pt-athletes article, .pt-timeline').forEach(el => observer.observe(el));
+  document.querySelectorAll('.pt-section h2, .pt-athletes article, .pt-timeline article').forEach(el => observer.observe(el));
 }

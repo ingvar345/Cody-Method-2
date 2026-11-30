@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
-import coachImage from "@/assets/coach-portrait.webp?url";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import coachImage from "@/assets/coach-portrait.webp";
 
 const credentials = [
   "Doctor of Physical Therapy (DPT)",
@@ -10,12 +11,14 @@ const credentials = [
 ];
 
 const AboutCody = () => {
+  const { ref: textRef, isVisible: textVisible } = useScrollAnimation();
+  const { ref: imageRef, isVisible: imageVisible } = useScrollAnimation();
 
   return (
     <section className="bg-background px-5 sm:px-6 md:px-16 py-16 md:py-24">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-center">
         {/* Text */}
-        <div className="w-full md:w-1/2 flex flex-col gap-5 order-2 md:order-1 animate-on-scroll">
+        <div ref={textRef} className={`w-full md:w-1/2 flex flex-col gap-5 order-2 md:order-1 animate-on-scroll ${textVisible ? "visible" : ""}`}>
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center gap-2 border border-foreground/20 rounded-full px-4 py-1.5 w-fit">
               <span className="w-2 h-2 rounded-full bg-accent" />
@@ -58,7 +61,7 @@ const AboutCody = () => {
         </div>
 
         {/* Image */}
-        <div className="w-full md:w-1/2 order-1 md:order-2 animate-on-scroll" style={{ transitionDelay: "150ms" }}>
+        <div ref={imageRef} className={`w-full md:w-1/2 order-1 md:order-2 animate-on-scroll ${imageVisible ? "visible" : ""}`} style={{ transitionDelay: "150ms" }}>
           <div className="rounded-2xl overflow-hidden group">
             <img
               src={coachImage}

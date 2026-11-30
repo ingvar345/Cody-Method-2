@@ -2,16 +2,18 @@ import { GoogleIcon, googleProfileUrl } from "./GoogleProfile";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Toaster } from "@/components/ui/toaster";
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, Mail, Instagram, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const ContactSection = () => {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "", website: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
+  const { ref: formRef, isVisible: formVisible } = useScrollAnimation();
+  const { ref: infoRef, isVisible: infoVisible } = useScrollAnimation();
 
   const WEBHOOK_URL = "https://hook.us2.make.com/58cw6trtg5t5qxv4wt2skgh0tqavkw1x";
 
@@ -77,7 +79,7 @@ const ContactSection = () => {
     <section id="contact" className="py-16 md:py-24 px-5 sm:px-8 md:px-16">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-12 md:gap-20 items-start">
         {/* Form */}
-        <div className="animate-on-scroll">
+        <div ref={formRef} className={`animate-on-scroll ${formVisible ? "visible" : ""}`}>
           <span className="inline-block text-accent text-xs font-semibold tracking-[0.2em] uppercase mb-4 border border-accent/30 rounded-full px-4 py-1.5">
             Get In Touch
           </span>
@@ -166,15 +168,15 @@ const ContactSection = () => {
 
             <p className="text-muted-foreground text-xs leading-relaxed">
               By submitting this form, you agree to our{" "}
-              <a href="/terms/" className="text-accent hover:brightness-110 underline-offset-2 hover:underline">Terms of Service</a>{" "}
+              <a href="/terms" className="text-accent hover:brightness-110 underline-offset-2 hover:underline">Terms of Service</a>{" "}
               and{" "}
-              <a href="/privacy/" className="text-accent hover:brightness-110 underline-offset-2 hover:underline">Privacy Policy</a>, and consent to be contacted by The Cody Method via email, phone, or text regarding your inquiry.
+              <a href="/privacy" className="text-accent hover:brightness-110 underline-offset-2 hover:underline">Privacy Policy</a>, and consent to be contacted by The Cody Method via email, phone, or text regarding your inquiry.
             </p>
           </form>
         </div>
 
         {/* Contact Details */}
-        <div className="animate-on-scroll lg:pl-12" style={{ transitionDelay: "150ms" }}>
+        <div ref={infoRef} className={`animate-on-scroll lg:pl-12 ${infoVisible ? "visible" : ""}`} style={{ transitionDelay: "150ms" }}>
           <span className="inline-block text-accent text-xs font-semibold tracking-[0.2em] uppercase mb-4 border border-accent/30 rounded-full px-4 py-1.5">
             Let's Connect
           </span>
@@ -209,12 +211,11 @@ const ContactSection = () => {
           </div>
         </div>
       </div>
-      <Toaster />
     </section>
   );
 };
 
-const ContactItem = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: React.ReactNode }) => (
+const ContactItem = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
   <div className="flex items-start gap-4">
     <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent shrink-0">
       {icon}

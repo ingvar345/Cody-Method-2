@@ -57,19 +57,16 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+/* Scroll animation utilities */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
 
-  .animate-on-scroll {
-    transition: opacity 0.6s ease-out, translate 0.6s ease-out, transform 0.3s ease-out;
-  }
-
-  .animate-on-scroll[data-scroll-pending]:not(:focus-within) {
-    opacity: 0;
-    translate: 0 24px;
-  }
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Hero entrance animations */
@@ -84,15 +81,14 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-animate {
-    animation: hero-fade-up 0.8s ease-out both;
-  }
-
-  .hero-animate-delay-1 { animation-delay: 0.2s; }
-  .hero-animate-delay-2 { animation-delay: 0.4s; }
-  .hero-animate-delay-3 { animation-delay: 0.6s; }
+.hero-animate {
+  opacity: 0;
+  animation: hero-fade-up 0.8s ease-out forwards;
 }
+
+.hero-animate-delay-1 { animation-delay: 0.2s; }
+.hero-animate-delay-2 { animation-delay: 0.4s; }
+.hero-animate-delay-3 { animation-delay: 0.6s; }
 
 /* Button hover glow */
 .btn-glow {

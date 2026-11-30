@@ -1,57 +1,22 @@
 .area-hero { background-image:linear-gradient(90deg,#000a,#0008),url('../services/sports-orthopedic-physical-therapy/step-up-assessment.jpg'); background-position:center 38% }
 .area-hero h1 { overflow-wrap:break-word }
 .area-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(36px,7vw,96px); align-items:start; padding-block:clamp(56px,7vw,96px) }
-.area-intro p { max-width:66ch }
+.area-intro p,.directory>p { max-width:66ch }
 .area-intro p a,.closing p a { text-decoration:underline; text-underline-offset:.2em }
-.visit-box,.service-option { border:1px solid #ffffff28; border-radius:16px }
+.visit-box,.service-option,.town-search { border:1px solid #ffffff28; border-radius:16px }
 .visit-box { padding:clamp(24px,3vw,42px); background:#101010 }
 .visit-box>a,.resource,.service-option>span { color:var(--accent); font-weight:600 }
-.area-services { padding-block:20px 60px }
-.directory-header { text-align:center }
-.directory-header h2 { text-wrap:balance }
-.directory-header h2 em { display:inline }
-.directory-lead { margin:12px auto 0; font-size:clamp(16px,1.4vw,19px); text-wrap:balance }
-.town-search { width:min(100%,46rem); margin:clamp(22px,3vw,36px) auto 0; text-align:left }
-.town-search label { display:block; margin-bottom:8px; font-size:14px; font-weight:600 }
-.town-search input {
-  display:block;
-  width:100%;
-  min-height:54px;
-  padding:12px 16px;
-  border:1px solid #706253;
-  border-radius:10px;
-  background:#14110e;
-  color:white;
-  font:inherit;
-}
-.town-search input::placeholder { color:#a5a09a }
-.town-search input:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
-.town-search p { margin:7px 0 0; font-size:14px }
-.county-nav {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-  width:min(100%,60rem);
-  margin:clamp(20px,2.5vw,30px) auto 0;
-}
-.county-nav > span {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  grid-column:1 / -1;
-  margin-bottom:4px;
-  font-size:14px;
-  font-weight:600;
-}
-.county-nav > span::before,.county-nav > span::after { content:""; flex:1; height:1px; background:#39322c }
-.directory-coverage { max-width:78ch; margin:18px auto 0; font-size:14px; text-wrap:pretty }
-.nearby { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px }
+.directory,.area-services { padding-block:20px 60px }
+.town-search { padding:18px 22px; max-width:640px; margin:28px 0 20px }
+.town-search label { display:block; color:#fff; margin-bottom:6px }
+.town-search input { display:block; width:100%; font:inherit; border:0; border-bottom:1px solid #777; background:transparent; color:white; padding:6px 0 }
+.town-search p { margin:8px 0 0; font-size:14px }
+.county-nav,.nearby { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px }
 .county-nav a,.nearby a { border:1px solid #444; border-radius:999px; font-size:14px; padding:6px 14px }
-.county-nav a { display:grid; place-items:center; min-height:44px; padding:8px 4px; background:#11100f }
 .county-group,.directory { scroll-margin-top:120px }
+.county-group { padding-top:34px }
 .town-list,.service-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 24px; margin-top:16px }
-.directory { padding-block:clamp(44px,5vw,72px) }
-@media(min-width:680px){ .county-nav { grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px } }
+.directory { padding-block:clamp(50px,7vw,96px) }
 .county-group { padding-top:clamp(30px,4vw,52px) }
 .county-group h3 { display:flex; align-items:center; gap:16px }
 .county-group h3::after { content:""; flex:1; height:1px; background:linear-gradient(to right,#554637,transparent) }
@@ -132,11 +97,11 @@
 /* Area guides */
 .town-intro { gap:clamp(28px,4vw,64px) }
 .town-intro h2 { font-size:clamp(40px,4.2vw,60px); text-wrap:balance }
-.town-intro-media { align-self:center; margin:0; overflow:hidden; border:1px solid #332c24; border-radius:16px }
-.town-intro-media img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover }
+.town-intro-media { position:relative; align-self:stretch; margin:0; overflow:hidden; border-radius:16px }
+.town-intro-media .visit-photo { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center }
 @media(max-width:899px){
   .town-intro { grid-template-columns:minmax(0,1fr) }
-  .town-intro-media img { aspect-ratio:16/10 }
+  .town-intro-media { aspect-ratio:2 / 1 }
 }
 .local-stories { padding-block:clamp(30px,5vw,78px) }
 .local-stories-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:24px }
@@ -149,49 +114,21 @@
 
 @media(min-width:768px){ .town-session-steps { grid-template-columns:repeat(3,minmax(0,1fr)) } }
 
-.town-service-band {
-  padding-block:clamp(48px,6vw,88px);
-  background:linear-gradient(90deg,#000e,#000a),
-    url('../services/personal-training/hero.webp') center 44% / cover no-repeat #0c0c0c;
-}
+.town-service-band { padding-block:clamp(48px,6vw,88px); background-color:#0c0c0c; background-image:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.68)),var(--service-photo); background-position:center,center 44%; background-size:cover; background-repeat:no-repeat }
+.town-service-band[data-service="sports-performance-training"] { --service-photo:url("./location-strength.jpg") }
+.town-service-band[data-service="return-to-run-return-to-play"] { --service-photo:url("./location-shoe.jpg") }
+.town-service-band[data-service="sports-orthopedic-physical-therapy"] { --service-photo:url("./location-studio.jpg") }
 
-.location-banner { position:relative; isolation:isolate; display:grid; place-items:center; min-height:max(60vh,390px); padding:120px 20px 60px; text-align:center; background:#111 }
+.location-banner { position:relative; isolation:isolate; display:grid; place-items:center; min-height:60vh; padding:96px 20px; text-align:center; background:#111 }
 .location-banner > img,.location-banner::before { position:absolute; inset:0; width:100%; height:100% }
-.location-banner > img { object-fit:cover; object-position:var(--hero-photo-position,center); z-index:-2 }
-.location-banner::before {
-  content:"";
-  background:linear-gradient(180deg,#0007,transparent 25%,transparent 75%,#000),
-    linear-gradient(90deg,#0006,#0008 50%,#0002 82%);
-  z-index:-1;
-}
-.location-banner-copy { width:100%; max-width:75rem }
+.location-banner > img { object-fit:cover; object-position:center; z-index:-2 }
+.location-banner::before { content:""; background:linear-gradient(90deg,#0005,#0009 35%,#0009 65%,#0005); z-index:-1 }
+.location-banner-copy { width:100%; padding-top:64px }
 .location-banner h1 { font-size:48px; line-height:1; overflow-wrap:break-word; text-wrap:balance }
 .location-banner p { max-width:36rem; margin:20px auto 0; color:#eee; font-size:16px; line-height:1.625; text-wrap:pretty }
 @media(min-width:640px){ .location-banner h1 { font-size:64px } .location-banner p { font-size:18px } }
-@media(min-width:768px){
-  .location-banner { min-height:max(50vh,420px); padding:120px 20px 40px }
-  .location-banner h1 { font-size:96px }
-  .town-hero h1 { font-size:clamp(56px,6.2vw,96px) }
-  .location-banner p { font-size:20px }
-}
+@media(min-width:768px){ .location-banner { min-height:50vh; padding:0 20px } .location-banner-copy { padding-top:80px } .location-banner h1 { font-size:96px } .location-banner p { font-size:20px } }
 @media(prefers-reduced-motion:no-preference){ .location-banner-copy { animation:rise .8s ease-out both } }
-
-.town-hero[data-focus="sports-performance-training"] { --hero-photo-position:center 56% }
-.town-hero[data-focus="return-to-run-return-to-play"] { --hero-photo-position:center 61% }
-.location-booking {
-  background:linear-gradient(90deg,#0006,#0009 50%,#0002),
-    url('./areas-booking.webp') center / cover no-repeat #111;
-}
-.location-booking p { text-wrap:balance }
-.location-booking p a[href^="tel:"] { white-space:nowrap }
-@media(max-width:767px){
-  .directory-hero,.town-hero[data-focus="sports-orthopedic-physical-therapy"] { --hero-photo-position:78% center }
-  .location-banner::before { background:linear-gradient(180deg,#0009,#0008 58%,#000) }
-  .location-booking {
-    background:linear-gradient(#0009,#000b),
-      url('./areas-booking.webp') 78% center / cover no-repeat #111;
-  }
-}
 
 .location-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin-top:24px }
 .location-actions>a:last-child,.care-pair a { color:var(--accent); text-decoration:underline; text-underline-offset:.2em }

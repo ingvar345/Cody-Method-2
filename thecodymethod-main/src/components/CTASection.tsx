@@ -1,12 +1,14 @@
 import { ArrowRight } from "lucide-react";
-import ctaBanner from "@/assets/cta-banner.webp?url";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import ctaBanner from "@/assets/cta-banner.webp";
 
 const CTASection = () => {
+  const { ref, isVisible } = useScrollAnimation();
 
   return (
     <section
-
-      className="relative mx-5 sm:mx-6 md:mx-12 rounded-2xl overflow-hidden animate-on-scroll"
+      ref={ref}
+      className={`relative mx-5 sm:mx-6 md:mx-12 rounded-2xl overflow-hidden animate-on-scroll ${isVisible ? "visible" : ""}`}
       style={{ minHeight: 480 }}
     >
       {/* Background image */}
@@ -42,7 +44,7 @@ const CTASection = () => {
             Book Your First Session
             <ArrowRight className="w-4 h-4" />
           </a>
-          <a href="/about/" className="text-foreground flex items-center gap-2 text-sm font-medium hover:text-accent transition-colors w-fit">
+          <a href="/about" className="text-foreground flex items-center gap-2 text-sm font-medium hover:text-accent transition-colors w-fit">
             Learn About The Method
             <ArrowRight className="w-4 h-4" />
           </a>

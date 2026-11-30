@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { ArrowRight, X, CheckCircle2 } from "lucide-react";
-import sportsInjuriesImage from "@/assets/condition-sports-injuries.webp?url";
-import runningInjuriesImage from "@/assets/condition-running-injuries.webp?url";
-import hipLowerBackImage from "@/assets/condition-hip-lower-back.webp?url";
-import kneePainImage from "@/assets/condition-knee-pain.webp?url";
-import shoulderRotatorCuffImage from "@/assets/condition-shoulder-rotator-cuff.webp?url";
-import neckUpperBackImage from "@/assets/condition-neck-upper-back.webp?url";
-import postSurgicalImage from "@/assets/condition-post-surgical.webp?url";
-import performanceOptimizationImage from "@/assets/condition-performance-optimization.webp?url";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import sportsInjuriesImage from "@/assets/condition-sports-injuries.webp";
+import runningInjuriesImage from "@/assets/condition-running-injuries.webp";
+import hipLowerBackImage from "@/assets/condition-hip-lower-back.webp";
+import kneePainImage from "@/assets/condition-knee-pain.webp";
+import shoulderRotatorCuffImage from "@/assets/condition-shoulder-rotator-cuff.webp";
+import neckUpperBackImage from "@/assets/condition-neck-upper-back.webp";
+import postSurgicalImage from "@/assets/condition-post-surgical.webp";
+import performanceOptimizationImage from "@/assets/condition-performance-optimization.webp";
 
 const conditions = [
   {
@@ -69,11 +70,12 @@ const conditions = [
 ];
 
 const ConditionCard = ({ condition, index, onClick }: { condition: typeof conditions[0]; index: number; onClick: () => void }) => {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
   return (
     <div
-
-      className="relative rounded-2xl overflow-hidden group cursor-pointer animate-on-scroll transition-transform duration-300 hover:scale-[1.03] hover:-translate-y-1"
+      ref={ref}
+      className={`relative rounded-2xl overflow-hidden group cursor-pointer animate-on-scroll transition-transform duration-300 hover:scale-[1.03] hover:-translate-y-1 ${isVisible ? "visible" : ""}`}
       style={{ aspectRatio: "3/4", transitionDelay: `${index * 80}ms` }}
       onClick={onClick}
     >
