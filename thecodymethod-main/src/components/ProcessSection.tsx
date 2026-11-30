@@ -1,10 +1,9 @@
 import { ChevronRight, Check } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import processAssess from "@/assets/process-assess.webp";
-import processPlan from "@/assets/process-plan.webp";
-import processBuild from "@/assets/process-build.webp";
-import processProgress from "@/assets/process-progress.webp";
-import processPerform from "@/assets/process-perform.webp";
+import processAssess from "@/assets/process-assess.webp?url";
+import processPlan from "@/assets/process-plan.webp?url";
+import processBuild from "@/assets/process-build.webp?url";
+import processProgress from "@/assets/process-progress.webp?url";
+import processPerform from "@/assets/process-perform.webp?url";
 
 const steps = [
   {
@@ -40,12 +39,11 @@ const steps = [
 ];
 
 const ProcessCard = ({ step, delay }: { step: typeof steps[0]; delay: number }) => {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
 
   return (
     <div
-      ref={ref}
-      className={`relative rounded-2xl overflow-hidden group animate-on-scroll ${isVisible ? "visible" : ""}`}
+
+      className="relative rounded-2xl overflow-hidden group animate-on-scroll"
       style={{ minHeight: 460, transitionDelay: `${delay}ms` }}
     >
       {/* Background image */}
@@ -81,13 +79,12 @@ const ProcessCard = ({ step, delay }: { step: typeof steps[0]; delay: number }) 
 };
 
 const ProcessSection = () => {
-  const { ref: leftRef, isVisible: leftVisible } = useScrollAnimation();
 
   return (
     <section className="bg-background px-5 sm:px-6 md:px-16 py-16 md:py-24">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 md:gap-12">
         {/* Left sticky column */}
-        <div ref={leftRef} className={`md:w-[42%] md:sticky md:top-[20vh] h-fit flex flex-col gap-6 md:gap-7 animate-on-scroll ${leftVisible ? "visible" : ""}`}>
+        <div className="md:w-[42%] md:sticky md:top-[20vh] h-fit flex flex-col gap-6 md:gap-7 animate-on-scroll">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 border border-foreground/20 rounded-full px-4 py-1.5 w-fit">
             <span className="w-2 h-2 rounded-full bg-accent" />

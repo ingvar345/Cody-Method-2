@@ -1,4 +1,4 @@
-import aboutHero from "@/assets/about-hero.webp";
+import aboutHero from "@/assets/about-hero.webp?url";
 
 const AboutHero = () => {
   return (
@@ -11,11 +11,11 @@ const AboutHero = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40" />
 
       <div className="relative z-10 text-center px-5 pt-16 md:pt-20">
-        <h1 className="hero-animate font-heading text-foreground text-[48px] sm:text-[64px] md:text-[96px] leading-[1] uppercase">
-          THE STORY BEHIND
-        </h1>
-        <h1 className="hero-animate hero-animate-delay-1 font-heading text-accent text-[48px] sm:text-[64px] md:text-[96px] leading-[1] uppercase">
-          THE METHOD
+        <h1 className="font-heading text-foreground text-[48px] sm:text-[64px] md:text-[96px] leading-[1] uppercase">
+          <span className="block hero-animate">THE STORY BEHIND</span>
+          <span className="block hero-animate hero-animate-delay-1 text-accent">
+            THE METHOD
+          </span>
         </h1>
         <p className="hero-animate hero-animate-delay-2 text-muted-foreground text-base sm:text-lg md:text-xl leading-relaxed mt-5 max-w-xl mx-auto">
           Where rehabilitation meets performance — built for athletes who refuse to settle.

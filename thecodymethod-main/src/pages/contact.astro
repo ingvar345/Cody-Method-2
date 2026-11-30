@@ -1,0 +1,17 @@
+---
+import ClinicLayout from '@/layouts/ClinicLayout.astro';
+import ContactHero from '@/components/ContactHero';
+import ContactSection from '@/components/ContactSection';
+import FAQSection from '@/components/FAQSection';
+import heroImage from '@/assets/contact-hero.webp?url';
+---
+
+<ClinicLayout
+  title="Contact & FAQs | The Cody Method"
+  description="Contact The Cody Method in Manalapan, NJ, and find answers about booking, appointments, and one-on-one sports physical therapy."
+  image={heroImage}
+>
+  <ContactHero />
+  <ContactSection client:load />
+  <FAQSection />
+</ClinicLayout>

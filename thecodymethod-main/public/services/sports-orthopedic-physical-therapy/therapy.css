@@ -35,7 +35,7 @@ html:has(#mobile-menu[open]) { overflow:hidden }
   .controls .book { padding-inline:16px; font-size:12px }
   .menu-trigger { display:inline-flex }
 }
-.hero { display:flex; align-items:center; justify-content:center; text-align:center; min-height:60vh; padding:96px 20px; background:linear-gradient(#0006,#0006),url('step-up-assessment.jpg') 59% center/cover no-repeat #000 }
+.hero { display:flex; align-items:center; justify-content:center; text-align:center; min-height:60vh; padding:96px 20px; background:linear-gradient(#0006,#0006),url('assessment-hero.webp') 59% center/cover no-repeat #000 }
 .hero>div { padding-top:64px }
 h1,h2,h3 { margin:0; font-family:var(--heading); font-weight:400; line-height:1; text-transform:uppercase }
 h1 { font-size:48px }
@@ -111,13 +111,13 @@ footer strong { color:white; margin-bottom:6px }
   background:
     linear-gradient(180deg,#000 0%,transparent 18%,transparent 82%,#000 100%),
     linear-gradient(90deg,rgba(0,0,0,.83),rgba(0,0,0,.76) 40%,rgba(0,0,0,.91) 68%),
-    var(--session-photo,url("session-background.webp")) center 42% / cover no-repeat;
+    var(--session-photo,url("evaluation-visit.webp")) center 42% / cover no-repeat;
 }
 @media(max-width:767px){
   .session-backdrop::before {
     background:
       linear-gradient(180deg,#000 0%,rgba(0,0,0,.81) 14%,rgba(0,0,0,.92) 50%,#000 100%),
-      var(--session-photo,url("session-background.webp")) center top / auto 60% no-repeat;
+      var(--session-photo,url("evaluation-visit.webp")) center top / auto 60% no-repeat;
   }
 }
 
@@ -125,7 +125,7 @@ footer strong { color:white; margin-bottom:6px }
 
 .session-strength { --session-photo:url("../personal-training/session-background.jpg") }
 
-.session-movement { --session-photo:url("../injury-risk-reduction-movement-optimization/session-background.jpg") }
+.session-movement { --session-photo:url("../injury-risk-reduction-movement-optimization/movement-visit.webp") }
 
 .session-running { --session-photo:url("../return-to-run-return-to-play/session-background.webp") }
 

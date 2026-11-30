@@ -2,15 +2,15 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.png?url";
 
 const navLinks = [
   { label: "HOME", href: "/" },
-  { label: "ABOUT", href: "/about" },
-  { label: "SERVICES", href: "/services" },
-  { label: "CONDITIONS WE TREAT", href: "/conditions" },
-  { label: "AREAS WE SERVE", href: "/areas-we-serve/index.html" },
-  { label: "CONTACT & FAQS", href: "/contact" },
+  { label: "ABOUT", href: "/about/" },
+  { label: "SERVICES", href: "/services/" },
+  { label: "CONDITIONS WE TREAT", href: "/conditions/" },
+  { label: "AREAS WE SERVE", href: "/areas-we-serve/" },
+  { label: "CONTACT & FAQS", href: "/contact/" },
 ];
 
 function ServicesMenu({ mobile = false }: { mobile?: boolean }) {
@@ -18,12 +18,12 @@ function ServicesMenu({ mobile = false }: { mobile?: boolean }) {
     <details className={mobile ? "services-menu stacked" : "services-menu"}>
       <summary>Services</summary>
       <div className="services-list">
-        <a href="/services">All services</a>
-        <a href="/services/sports-orthopedic-physical-therapy/index.html">Sports &amp; Orthopedic Physical Therapy</a>
-        <a href="/services/sports-performance-training/index.html">Sports Performance Training</a>
-        <a href="/services/personal-training/index.html">Personal Training</a>
-        <a href="/services/injury-risk-reduction-movement-optimization/index.html">Injury Risk Reduction &amp; Movement Optimization</a>
-        <a href="/services/return-to-run-return-to-play/index.html">Return-to-Run &amp; Return-to-Play</a>
+        <a href="/services/">All services</a>
+        <a href="/services/sports-orthopedic-physical-therapy/">Sports &amp; Orthopedic Physical Therapy</a>
+        <a href="/services/sports-performance-training/">Sports Performance Training</a>
+        <a href="/services/personal-training/">Personal Training</a>
+        <a href="/services/injury-risk-reduction-movement-optimization/">Injury Risk Reduction &amp; Movement Optimization</a>
+        <a href="/services/return-to-run-return-to-play/">Return-to-Run &amp; Return-to-Play</a>
       </div>
     </details>
   );

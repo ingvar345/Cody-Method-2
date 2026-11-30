@@ -39,12 +39,12 @@ const Footer = () => {
             <h4 className="font-heading text-foreground text-sm tracking-wider uppercase mb-5">Services</h4>
             <ul className="space-y-3">
               {[
-                { name: "All Services", href: "/services" },
-                { name: "Sports & Orthopedic PT", href: "/services/sports-orthopedic-physical-therapy/index.html" },
-                { name: "Personal Training", href: "/services/personal-training/index.html" },
-                { name: "Sports Performance Training", href: "/services/sports-performance-training/index.html" },
-                { name: "Injury Risk Reduction", href: "/services/injury-risk-reduction-movement-optimization/index.html" },
-                { name: "Return-to-Run & Play", href: "/services/return-to-run-return-to-play/index.html" },
+                { name: "All Services", href: "/services/" },
+                { name: "Sports & Orthopedic PT", href: "/services/sports-orthopedic-physical-therapy/" },
+                { name: "Personal Training", href: "/services/personal-training/" },
+                { name: "Sports Performance Training", href: "/services/sports-performance-training/" },
+                { name: "Injury Risk Reduction", href: "/services/injury-risk-reduction-movement-optimization/" },
+                { name: "Return-to-Run & Play", href: "/services/return-to-run-return-to-play/" },
               ].map((item) => (
                 <li key={item.name}>
                   <a href={item.href} className="text-muted-foreground text-sm hover:text-foreground transition-colors">{item.name}</a>
@@ -59,11 +59,11 @@ const Footer = () => {
             <ul className="space-y-3">
               {[
                 { name: "Home", href: "/" },
-                { name: "About", href: "/about" },
-                { name: "Services", href: "/services" },
-                { name: "Conditions We Treat", href: "/conditions" },
-                { name: "Areas We Serve", href: "/areas-we-serve/index.html" },
-                { name: "Contact", href: "/contact" },
+                { name: "About", href: "/about/" },
+                { name: "Services", href: "/services/" },
+                { name: "Conditions We Treat", href: "/conditions/" },
+                { name: "Areas We Serve", href: "/areas-we-serve/" },
+                { name: "Contact", href: "/contact/" },
               ].map((item) => (
                 <li key={item.name}>
                   <a href={item.href} className="text-muted-foreground text-sm hover:text-foreground transition-colors">{item.name}</a>
@@ -92,8 +92,8 @@ const Footer = () => {
         <div className="border-t border-border/30 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-xs">© 2025 The Cody Method – Sports Performance & Rehabilitation. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <a href="/privacy" className="text-muted-foreground text-xs hover:text-foreground transition-colors">Privacy Policy</a>
-            <a href="/terms" className="text-muted-foreground text-xs hover:text-foreground transition-colors">Terms of Service</a>
+            <a href="/privacy/" className="text-muted-foreground text-xs hover:text-foreground transition-colors">Privacy Policy</a>
+            <a href="/terms/" className="text-muted-foreground text-xs hover:text-foreground transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>

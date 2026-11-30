@@ -1,5 +1,4 @@
 import { ArrowRight, Check } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 interface ServiceDetailProps {
   id?: string;
@@ -14,14 +13,12 @@ interface ServiceDetailProps {
 }
 
 const ServiceDetail = ({ id, badge, title, titleAccent, description, features, image, detailHref, reversed = false }: ServiceDetailProps) => {
-  const { ref: imageRef, isVisible: imageVisible } = useScrollAnimation();
-  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation();
 
   return (
     <section id={id} className="py-16 md:py-24 px-5 sm:px-8 md:px-16 scroll-mt-24">
       <div className={`max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center ${reversed ? "direction-rtl" : ""}`}>
         {/* Image */}
-        <div ref={imageRef} className={`${reversed ? "lg:order-2" : ""} animate-on-scroll ${imageVisible ? "visible" : ""}`}>
+        <div className={`${reversed ? "lg:order-2" : ""} animate-on-scroll`}>
           <div className="rounded-2xl overflow-hidden group">
             <img
               src={image}
@@ -33,7 +30,7 @@ const ServiceDetail = ({ id, badge, title, titleAccent, description, features, i
         </div>
 
         {/* Content */}
-        <div ref={contentRef} className={`${reversed ? "lg:order-1" : ""} animate-on-scroll ${contentVisible ? "visible" : ""}`} style={{ transitionDelay: "150ms" }}>
+        <div className={`${reversed ? "lg:order-1" : ""} animate-on-scroll`} style={{ transitionDelay: "150ms" }}>
           <div className="inline-flex items-center gap-2 border border-foreground/20 rounded-full px-4 py-1.5 mb-5 md:mb-6">
             <span className="w-2 h-2 rounded-full bg-accent" />
             <span className="text-foreground text-sm tracking-wide">{badge}</span>

@@ -1,4 +1,4 @@
-import contactHero from "@/assets/contact-hero.webp";
+import contactHero from "@/assets/contact-hero.webp?url";
 
 const ContactHero = () => {
   return (
@@ -11,11 +11,11 @@ const ContactHero = () => {
       <div className="absolute inset-0 bg-black/40" />
 
       <div className="relative z-10 text-center px-5 pt-16 md:pt-20">
-        <h1 className="hero-animate font-heading text-foreground text-[48px] sm:text-[64px] md:text-[96px] leading-[1] uppercase">
-          LET'S GET
-        </h1>
-        <h1 className="hero-animate hero-animate-delay-1 font-heading text-accent text-[48px] sm:text-[64px] md:text-[96px] leading-[1] uppercase">
-          TO WORK
+        <h1 className="font-heading text-foreground text-[48px] sm:text-[64px] md:text-[96px] leading-[1] uppercase">
+          <span className="block hero-animate">LET'S GET</span>
+          <span className="block hero-animate hero-animate-delay-1 text-accent">
+            TO WORK
+          </span>
         </h1>
         <p className="hero-animate hero-animate-delay-2 text-muted-foreground text-base sm:text-lg md:text-xl leading-relaxed mt-5 max-w-xl mx-auto">
           Stop waiting to feel & perform your best. Start now. Start today.
