@@ -1,4 +1,3 @@
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const items = [
   "PERFORMANCE-DRIVEN",
@@ -10,10 +9,9 @@ const items = [
 
 const MarqueeStrip = () => {
   const repeated = [...items, ...items, ...items, ...items];
-  const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <div ref={ref} className={`bg-accent overflow-hidden py-7 animate-on-scroll ${isVisible ? "visible" : ""}`}>
+    <div className="bg-accent overflow-hidden py-7 animate-on-scroll">
       <div className="flex animate-marquee whitespace-nowrap">
         {repeated.map((item, i) => (
           <span key={i} className="flex items-center text-accent-foreground font-heading text-xl md:text-2xl tracking-wide">

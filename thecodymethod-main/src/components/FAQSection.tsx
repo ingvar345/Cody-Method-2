@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Plus, Minus, ArrowRight } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const faqs = [
   {
@@ -41,42 +39,27 @@ const faqs = [
   },
 ];
 
-const FAQItem = ({ faq, index, openIndex, setOpenIndex }: { faq: typeof faqs[0]; index: number; openIndex: number | null; setOpenIndex: (i: number | null) => void }) => {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-
-  return (
-    <div ref={ref} className={`border-t border-border/40 animate-on-scroll ${isVisible ? "visible" : ""}`} style={{ transitionDelay: `${index * 80}ms` }}>
-      <button
-        onClick={() => setOpenIndex(openIndex === index ? null : index)}
-        className="w-full flex items-center justify-between py-5 md:py-6 text-left group gap-4"
-      >
-        <span className="text-foreground text-sm md:text-[15px] font-medium tracking-wide pr-2">
-          {faq.question}
-        </span>
-        {openIndex === index ? (
-          <Minus className="w-5 h-5 text-muted-foreground flex-shrink-0" />
-        ) : (
-          <Plus className="w-5 h-5 text-muted-foreground flex-shrink-0" />
-        )}
-      </button>
-      <div className={`overflow-hidden transition-all duration-300 ${openIndex === index ? "max-h-[600px] pb-6" : "max-h-0"}`}>
-        <p className="text-muted-foreground text-sm leading-relaxed pr-4 md:pr-12">
-          {faq.answer}
-        </p>
-      </div>
-    </div>
-  );
-};
+const FAQItem = ({ faq, index }: { faq: typeof faqs[number]; index: number }) => (
+  <details name="clinic-faq" className="group border-t border-border/40 animate-on-scroll" style={{ transitionDelay: `${index * 80}ms` }}>
+    <summary className="w-full flex items-center justify-between py-5 md:py-6 text-left gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+      <span className="text-foreground text-sm md:text-[15px] font-medium tracking-wide pr-2">
+        {faq.question}
+      </span>
+      <Minus aria-hidden="true" className="hidden group-open:block w-5 h-5 text-muted-foreground flex-shrink-0" />
+      <Plus aria-hidden="true" className="group-open:hidden w-5 h-5 text-muted-foreground flex-shrink-0" />
+    </summary>
+    <p className="text-muted-foreground text-sm leading-relaxed pr-4 md:pr-12 pb-6">
+      {faq.answer}
+    </p>
+  </details>
+);
 
 const FAQSection = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const { ref: leftRef, isVisible: leftVisible } = useScrollAnimation();
-
   return (
     <section className="bg-background px-5 sm:px-6 md:px-16 py-16 md:py-24">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16">
         {/* Left side */}
-        <div ref={leftRef} className={`md:w-[35%] flex flex-col gap-5 animate-on-scroll ${leftVisible ? "visible" : ""}`}>
+        <div className="md:w-[35%] flex flex-col gap-5 animate-on-scroll">
           <div className="inline-flex items-center gap-2 border border-foreground/20 rounded-full px-4 py-1.5 w-fit">
             <span className="w-2 h-2 rounded-full bg-accent" />
             <span className="text-foreground text-sm tracking-wide">FAQ</span>
@@ -90,7 +73,7 @@ const FAQSection = () => {
             Everything you need to know before your first session. Still have questions? Reach out directly.
           </p>
 
-          <a href="/contact#contact" className="hidden md:inline-flex btn-glow mt-2 bg-accent text-accent-foreground font-semibold px-6 md:px-7 py-3.5 rounded-full items-center gap-2 text-sm w-fit hover:brightness-110 transition-all">
+          <a href="/contact/#contact" className="hidden md:inline-flex btn-glow mt-2 bg-accent text-accent-foreground font-semibold px-6 md:px-7 py-3.5 rounded-full items-center gap-2 text-sm w-fit hover:brightness-110 transition-all">
             Get In Touch
             <ArrowRight className="w-4 h-4" />
           </a>
@@ -99,12 +82,12 @@ const FAQSection = () => {
         {/* Right side - Accordion */}
         <div className="md:w-[65%]">
           {faqs.map((faq, i) => (
-            <FAQItem key={i} faq={faq} index={i} openIndex={openIndex} setOpenIndex={setOpenIndex} />
+            <FAQItem key={i} faq={faq} index={i} />
           ))}
           <div className="border-t border-border/40" />
 
           {/* Mobile CTA below questions */}
-          <a href="/contact#contact" className="md:hidden btn-glow mt-8 bg-accent text-accent-foreground font-semibold px-6 py-3.5 rounded-full inline-flex items-center gap-2 text-sm hover:brightness-110 transition-all">
+          <a href="/contact/#contact" className="md:hidden btn-glow mt-8 bg-accent text-accent-foreground font-semibold px-6 py-3.5 rounded-full inline-flex items-center gap-2 text-sm hover:brightness-110 transition-all">
             Get In Touch
             <ArrowRight className="w-4 h-4" />
           </a>

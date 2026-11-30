@@ -1,0 +1,37 @@
+---
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SiteLayout from './SiteLayout.astro';
+import '@/index.css';
+
+type SiteProps = import('astro/types').ComponentProps<typeof SiteLayout>;
+type Props = Pick<SiteProps, 'title' | 'description' | 'image' | 'structuredData'>;
+---
+
+<SiteLayout {...Astro.props} analytics>
+  <Navbar client:load />
+  <main id="main-content" class="min-h-screen bg-background">
+    <slot />
+  </main>
+  <Footer />
+</SiteLayout>
+
+<script>
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.removeAttribute('data-scroll-pending');
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+
+    for (const section of document.querySelectorAll('.animate-on-scroll')) {
+      if (section.getBoundingClientRect().top >= window.innerHeight) {
+        section.setAttribute('data-scroll-pending', '');
+        observer.observe(section);
+      }
+    }
+  }
+</script>

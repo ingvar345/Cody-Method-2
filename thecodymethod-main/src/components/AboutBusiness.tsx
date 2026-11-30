@@ -1,15 +1,12 @@
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import aboutBusiness from "@/assets/about-business.webp";
+import aboutBusiness from "@/assets/about-business.webp?url";
 
 const AboutBusiness = () => {
-  const { ref: imageRef, isVisible: imageVisible } = useScrollAnimation();
-  const { ref: textRef, isVisible: textVisible } = useScrollAnimation();
 
   return (
     <section className="bg-background px-5 sm:px-6 md:px-16 py-16 md:py-24">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-center">
         {/* Image */}
-        <div ref={imageRef} className={`w-full md:w-1/2 animate-on-scroll ${imageVisible ? "visible" : ""}`}>
+        <div className="w-full md:w-1/2 animate-on-scroll">
           <div className="rounded-2xl overflow-hidden group">
             <img
               src={aboutBusiness}
@@ -21,7 +18,7 @@ const AboutBusiness = () => {
         </div>
 
         {/* Text */}
-        <div ref={textRef} className={`w-full md:w-1/2 flex flex-col gap-5 animate-on-scroll ${textVisible ? "visible" : ""}`} style={{ transitionDelay: "150ms" }}>
+        <div className="w-full md:w-1/2 flex flex-col gap-5 animate-on-scroll" style={{ transitionDelay: "150ms" }}>
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center gap-2 border border-foreground/20 rounded-full px-4 py-1.5 w-fit">
               <span className="w-2 h-2 rounded-full bg-accent" />

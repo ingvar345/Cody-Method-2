@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import heroBanner from "@/assets/hero-cody.webp";
+import heroBanner from "@/assets/hero-cody.webp?url";
 
 const HeroSection = () => {
   return (
@@ -30,7 +30,7 @@ const HeroSection = () => {
 
         {/* Subtext */}
         <p className="hero-animate hero-animate-delay-1 text-white/90 text-lg sm:text-xl md:text-2xl font-medium leading-relaxed tracking-wide mb-6 md:mb-8 max-w-xl">
-          Performance-driven rehab and training for athletes & active individuals
+          Performance-driven rehab and training for athletes & active individuals in Manalapan, NJ
         </p>
 
         {/* CTA Button */}

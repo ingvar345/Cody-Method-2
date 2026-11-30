@@ -1,41 +1,40 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import sportsOrthoPt from "@/assets/sports-ortho-pt.webp";
-import personalTraining from "@/assets/personal-training.webp";
-import sportsPerformance from "@/assets/sports-performance.webp";
-import returnToPlay from "@/assets/return-to-play.webp";
-import injuryRisk from "@/assets/injury-risk.webp";
+import sportsOrthoPt from "@/assets/sports-ortho-pt.webp?url";
+import personalTraining from "@/assets/personal-training.webp?url";
+import sportsPerformance from "@/assets/sports-performance.webp?url";
+import returnToPlay from "@/assets/return-to-play.webp?url";
+import injuryRisk from "@/assets/injury-risk.webp?url";
 
 const services = [
   {
     title: "SPORTS & ORTHOPEDIC PT",
     features: ["Collaborative evaluation", "Performance-driven treatment", "Return-to-sport focus"],
-    detailHref: "/services/sports-orthopedic-physical-therapy/index.html",
+    detailHref: "/services/sports-orthopedic-physical-therapy/",
     image: sportsOrthoPt,
   },
   {
     title: "PERSONAL TRAINING",
     features: ["Goal-driven programming", "Sport & lifestyle focused", "Intentional & personalized"],
-    detailHref: "/services/personal-training/index.html",
+    detailHref: "/services/personal-training/",
     image: personalTraining,
   },
   {
     title: "SPORTS PERFORMANCE TRAINING",
     features: ["Speed & power development", "Sport-specific programming", "Competition schedule aligned"],
-    detailHref: "/services/sports-performance-training/index.html",
+    detailHref: "/services/sports-performance-training/",
     image: sportsPerformance,
   },
   {
     title: "RETURN-TO-RUN & PLAY",
     features: ["Structured progressions", "Clearance when truly ready", "Resilience-focused"],
-    detailHref: "/services/return-to-run-return-to-play/index.html",
+    detailHref: "/services/return-to-run-return-to-play/",
     image: returnToPlay,
   },
   {
     title: "INJURY RISK REDUCTION",
     features: ["Movement screening", "Corrective programming", "Proactive injury prevention"],
-    detailHref: "/services/injury-risk-reduction-movement-optimization/index.html",
+    detailHref: "/services/injury-risk-reduction-movement-optimization/",
     image: injuryRisk,
   },
 ];
@@ -44,7 +43,6 @@ const ServicesSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(1);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { ref: sectionRef, isVisible } = useScrollAnimation();
 
   useEffect(() => {
     const updateVisible = () => {
@@ -79,7 +77,7 @@ const ServicesSection = () => {
   const pageCount = maxIndex + 1;
 
   return (
-    <section ref={sectionRef} className={`bg-background py-16 md:py-24 px-5 sm:px-8 md:px-16 animate-on-scroll ${isVisible ? "visible" : ""}`}>
+    <section className="bg-background py-16 md:py-24 px-5 sm:px-8 md:px-16 animate-on-scroll">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-10 md:mb-12">
         <div>
@@ -96,7 +94,7 @@ const ServicesSection = () => {
             Each program is built around your goals, needs, and training parameters. Every service is delivered in 45-minute, 1-on-1 sessions.
           </p>
         </div>
-        <a href="/services" className="inline-flex md:self-end items-center gap-2 border border-border rounded-full px-5 md:px-6 py-2.5 text-foreground text-sm hover:bg-secondary transition-colors w-fit">
+        <a href="/services/" className="inline-flex md:self-end items-center gap-2 border border-border rounded-full px-5 md:px-6 py-2.5 text-foreground text-sm hover:bg-secondary transition-colors w-fit">
           View All Services
           <ArrowRight className="w-4 h-4" />
         </a>

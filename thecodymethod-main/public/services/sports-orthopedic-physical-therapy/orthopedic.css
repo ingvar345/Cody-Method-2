@@ -16,12 +16,43 @@
 .pt-conditions>.pt-link { display:inline-block; margin-top:16px }
 .pt-athletes { margin:30px 0 18px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
 .pt-athletes article { border:1px solid #39332e; border-radius:16px; padding:clamp(20px,3vw,40px); background:linear-gradient(120deg,#181410,#090909 75%) }
-.pt-athletes h3,.pt-timeline h3 { font-size:clamp(27px,3vw,40px) }
+.pt-athletes h3 { font-size:clamp(27px,3vw,40px) }
 .pt-athletes h4 { margin:12px 0 0; color:var(--accent); font-size:16px }
 .pt-athletes p { margin-bottom:0 }
-.pt-timeline { border-left:1px solid #6a5847; padding-left:28px }
-.pt-timeline article { position:relative; padding-bottom:18px }
-.pt-timeline article::before { content:''; position:absolute; top:10px; left:-34px; width:11px; height:11px; border-radius:50%; background:var(--accent) }
+.pt-timeline {
+  --heading-size:clamp(27px,3vw,40px);
+  --marker-center:calc(var(--heading-size) / 2);
+  --step-gap:clamp(26px,3vw,40px);
+  --timeline-gutter:28px;
+  display:grid;
+  gap:var(--step-gap);
+  padding-left:var(--timeline-gutter);
+}
+.pt-timeline > article { position:relative }
+.pt-timeline h3 { font-size:var(--heading-size) }
+.pt-timeline p { margin:12px 0 0 }
+.pt-timeline > article::before,
+.pt-timeline > article:not(:last-child)::after {
+  content:'';
+  position:absolute;
+  left:calc(-1 * var(--timeline-gutter));
+  top:var(--marker-center);
+}
+.pt-timeline > article::before {
+  z-index:1;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--accent);
+  transform:translate(-50%,-50%);
+}
+.pt-timeline > article:not(:last-child)::after {
+  bottom:calc(-1 * (var(--step-gap) + var(--marker-center)));
+  width:2px;
+  background:#80644c;
+  transform:translateX(-50%);
+}
+@media(min-width:768px){ .pt-timeline { margin-block-start:58px } }
 @media(hover:hover){ .pt-athletes article:hover { border-color:var(--accent) } .pt-conditions summary:hover { color:var(--accent) } }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){ .pt-photo img,.pt-athletes article { transition:transform .35s ease,border-color .25s } .pt-photo:hover img { transform:scale(1.045) } .pt-athletes article:hover { transform:translateY(-4px) } }
 @media(max-width:767px),(max-height:650px){ .pt-sticky { position:static } }
@@ -38,8 +69,22 @@
 .sport-nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px }
 .sport-nav a { padding:6px 14px; border:1px solid #494039; border-radius:999px; font-size:14px }
 .sport-nav a:hover,.sport-nav a:focus-visible { border-color:var(--accent); color:var(--accent) }
-.pt-photo.recovery-photo img { height:clamp(230px,28vw,410px); object-position:center 42% }
+.pt-photo.recovery-photo img { height:auto; aspect-ratio:4 / 3; max-height:410px; object-position:center }
 #pt-conditions .pt-photo img { height:auto; aspect-ratio:1.8; object-position:center 43% }
+.closing {
+  scroll-margin-top:112px;
+  background:
+    linear-gradient(90deg,#000a,#000c 51%,#0004),
+    var(--booking-photo,none) center / cover no-repeat #0b0b0b;
+}
+@media(max-width:767px){
+  .hero.assessment-hero { background-position:right center }
+  .closing {
+    scroll-margin-top:88px;
+    background-image:linear-gradient(180deg,#0005,#000b 56%,#000d),var(--booking-photo,none);
+    background-position:center,86% center;
+  }
+}
 @media(min-width:768px) and (min-height:651px) and (max-height:760px){ .sport-intro h2 { font-size:48px } .sport-intro { top:100px } }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .sport-image img { transition:transform .5s ease }
